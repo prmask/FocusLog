@@ -1,0 +1,11 @@
+{
+  "interval_mode": "fixed",
+  "interval_minutes": 30,
+  "random_min": 15,
+  "random_max": 90,
+  "active_hours": ["09:00", "19:00"],
+  "screenshot_enabled": true,
+  "obsidian_vault": "C:/Users/you/Obsidian/Vault/FocusLog",
+  "anthropic_api_key": "env:ANTHROPIC_API_KEY",
+  "model": "claude-sonnet-5"
+}
