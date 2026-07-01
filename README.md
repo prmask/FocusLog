@@ -1,6 +1,7 @@
 # FocusLog
 
-A personal attention-tracking desktop app for Windows. A small popup interrupts you at fixed or random intervals to ask what you're doing; you log it honestly. A dashboard and an AI-generated weekly review turn that into insight.
+A personal attention-tracking desktop app for Windows. A small popup interrupts you at fixed or random intervals to ask what you're doing; you log it honestly. A dashboard and an AI-generated weekly review turn that into
+insight.
 
 ## Features
 
@@ -14,17 +15,17 @@ A personal attention-tracking desktop app for Windows. A small popup interrupts 
 
 ## Tech stack
 
-| Layer | Choice |
-|---|---|
-| Language | Python 3.11+ |
-| UI | [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) (dark theme) |
-| Charts | Matplotlib, embedded via `FigureCanvasTkAgg` |
-| Database | SQLite (built-in) |
-| Screenshots | Pillow |
-| Window titles | pygetwindow |
-| Scheduling | `schedule` |
-| Tray icon | `pystray` |
-| AI reports | Anthropic Claude API |
+| Layer         | Choice                                                                       |
+| ------------- | ---------------------------------------------------------------------------- |
+| Language      | Python 3.11+                                                                 |
+| UI            | [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) (dark theme) |
+| Charts        | Matplotlib, embedded via `FigureCanvasTkAgg`                                 |
+| Database      | SQLite (built-in)                                                            |
+| Screenshots   | Pillow                                                                       |
+| Window titles | pygetwindow                                                                  |
+| Scheduling    | `schedule`                                                                   |
+| Tray icon     | `pystray`                                                                    |
+| AI reports    | Anthropic Claude API                                                         |
 
 ## Requirements
 
@@ -80,27 +81,28 @@ run_seed.bat
 
 ## Project layout
 
-| File | Responsibility |
-|---|---|
-| `src/main.py` | Entry point — wires the scheduler, tray, and popup/dashboard windows together via a shared queue |
-| `src/scheduler.py` | Interval timing (fixed or random), pausing, active-hours guard |
-| `src/popup.py` | Check-in popup window |
-| `src/dashboard.py` | Dashboard window |
-| `src/weekly_review.py` | Aggregates the week, calls Claude, renders the report + charts |
-| `src/delete_dialog.py` | Confirmation dialog for purging a week's raw data |
-| `src/capture.py` | Screenshot + window-title capture, best-effort, fired alongside each popup |
-| `src/db.py` | All SQLite access |
-| `src/config.py` | Reads `config.json` once at startup |
-| `src/theme.py` | Color tokens, fonts, categories, project list |
-| `src/chart_style.py` | Shared matplotlib styling helpers |
-| `src/tray.py` | System tray icon and menu |
-| `src/seed_data.py` | One-shot script to seed sample logs for today |
+| File                   | Responsibility                                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| `src/main.py`          | Entry point — wires the scheduler, tray, and popup/dashboard windows together via a shared queue |
+| `src/scheduler.py`     | Interval timing (fixed or random), pausing, active-hours guard                                   |
+| `src/popup.py`         | Check-in popup window                                                                            |
+| `src/dashboard.py`     | Dashboard window                                                                                 |
+| `src/weekly_review.py` | Aggregates the week, calls Claude, renders the report + charts                                   |
+| `src/delete_dialog.py` | Confirmation dialog for purging a week's raw data                                                |
+| `src/capture.py`       | Screenshot + window-title capture, best-effort, fired alongside each popup                       |
+| `src/db.py`            | All SQLite access                                                                                |
+| `src/config.py`        | Reads `config.json` once at startup                                                              |
+| `src/theme.py`         | Color tokens, fonts, categories, project list                                                    |
+| `src/chart_style.py`   | Shared matplotlib styling helpers                                                                |
+| `src/tray.py`          | System tray icon and menu                                                                        |
+| `src/seed_data.py`     | One-shot script to seed sample logs for today                                                    |
 
 See `CLAUDE.md` for the full architecture notes and data model, and `FocusLog Design Reference.html` for the original visual spec.
 
 ## Data & privacy
 
-Everything is stored locally in `focuslog.db` — no data leaves your machine except the aggregated week summary sent to Claude when you run a weekly review. Raw logs, screenshots, and window titles for a week can be deleted after the review; the generated report and summary stats are kept permanently.
+Everything is stored locally in `focuslog.db` — no data leaves your machine except the aggregated week summary sent to Claude when you run a weekly review. Raw logs, screenshots, and window titles for a week can be delete
+d after the review; the generated report and summary stats are kept permanently.
 
 ## License
 
